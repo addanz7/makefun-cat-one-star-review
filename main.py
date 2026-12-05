@@ -10,6 +10,8 @@ def load_review():
 
 
 def publish(review):
+    if not review or len(review) > 130:
+        raise ValueError("entry must be 1 to 130 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, "entry.txt")
@@ -20,6 +22,8 @@ def publish(review):
 
 def main():
     review = load_review()
+    if "\n" in review:
+        raise ValueError("entry must be a single line")
     publish(review)
     print(review)
 
